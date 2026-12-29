@@ -1,7 +1,8 @@
 // node --test tests/motor.test.mjs   (después de: python -m guia construir)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import * as m from '../guia/estatico/motor.js';
 
 const html = readFileSync(new URL('../sitio/villa-de-leyva-2027/index.html', import.meta.url), 'utf8');
@@ -68,4 +69,21 @@ test('un enlace dañado o malicioso no rompe nada', () => {
   const x = m.limpiar(V, { origen: '__proto__', adultos: 1e9, kmGalon: 0, dias: [{}, { hora: '<b>', paradas: [['constructor', 1], ['fosil', 1e9]] }] });
   assert.equal(x.origen, 'pereira'); assert.equal(x.adultos, 40); assert.equal(x.kmGalon, 5);
   assert.equal(x.dias[1].hora, '06:00'); assert.deepEqual(x.dias[1].paradas, [['fosil', 480]]);
+});
+test('estado del viaje y cuenta regresiva en hora de Colombia', () => {
+  const m1 = ahora => { const { id, cuenta } = m.momento('2027-01-07T19:00:00-05:00', '2027-01-11', Date.parse(ahora)); return [id, cuenta]; };
+  assert.deepEqual(m1('2026-12-29T23:30:00-05:00'), ['proximo', 'Faltan 9 días']);
+  assert.deepEqual(m1('2027-01-06T08:00:00-05:00'), ['proximo', 'Falta un día']);
+  assert.deepEqual(m1('2027-01-07T18:59:00-05:00'), ['proximo', 'Salimos hoy']);
+  assert.deepEqual(m1('2027-01-07T19:00:00-05:00'), ['trocheando', '']);
+  assert.deepEqual(m1('2027-01-11T23:59:00-05:00'), ['trocheando', '']);
+  assert.deepEqual(m1('2027-01-12T00:00:00-05:00'), ['terminado', '']);
+  assert.equal(m.van(3, 2), '3 personas y 2 perros'); assert.equal(m.van(1, 1), '1 persona y 1 perro'); assert.equal(m.van(4, 0), '4 personas');
+});
+test('cada archivo de la página se puede leer como módulo', () => {
+  const carpeta = new URL('../guia/estatico/', import.meta.url);
+  for (const f of readdirSync(carpeta).filter(x => x.endsWith('.js'))) {
+    const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(new URL(f, carpeta)), encoding: 'utf8' });
+    assert.equal(r.status, 0, `${f}: ${r.stderr}`);
+  }
 });

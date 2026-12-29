@@ -13,6 +13,7 @@
 | `python -m guia construir` | Genera el sitio en `sitio/` |
 | `python -m guia servir` | Construye y abre el servidor local |
 | `python -m guia distancias` | Recalcula tiempos y rutas. Necesita internet |
+| `python -m guia caratulas` | Redibuja las vistas previas de los enlaces. Necesita internet y Edge, Chrome o Chromium |
 
 ## Probar
 
@@ -28,7 +29,7 @@ python -m unittest discover tests
 node --test tests/motor.test.mjs
 ```
 
-Construye siempre antes de la prueba de Node, porque lee los datos del sitio generado. Después mira la página en tamaño de celular, que es donde más se usa.
+Construye siempre antes de probar, porque las pruebas leen el sitio generado. Después mira la página en tamaño de celular, que es donde más se usa.
 
 ## Publicar
 
@@ -45,8 +46,8 @@ Para devolver un cambio publicado, usa `git revert <commit>` y súbelo a `main`.
 
 1. Copia `viajes/villa-de-leyva-2027` con otro nombre, en minúsculas y con guiones.
 2. Edita su `viaje.yaml`. La guía de cada campo está en [datos-del-viaje.md](datos-del-viaje.md).
-3. Dibuja una portada SVG en `guia/plantillas/portadas` y pon su nombre en `portada`. Usa `class="escena"` y `viewBox="0 0 1600 900"`, como la que ya existe.
-4. Corre `python -m guia distancias`.
+3. Dibuja una portada SVG en `guia/plantillas/portadas` y pon su nombre en `portada`. Usa `class="escena"` y `viewBox="0 0 1600 900"`, como la que ya existe. Los `id` de adentro no se pueden repetir entre portadas.
+4. Corre `python -m guia distancias` y `python -m guia caratulas`.
 5. Prueba y publica.
 
 El cálculo supone un viaje por carretera con una noche de escala y paso por Bogotá. Para otro tipo de viaje hay que cambiar `calcularDia` en `motor.js` y `calcular` en `distancias.py`. Las pruebas de `motor.test.mjs` usan valores de Villa de Leyva.
@@ -56,6 +57,8 @@ El cálculo supone un viaje por carretera con una noche de escala y paso por Bog
 | Qué pasa | Qué hacer |
 |---|---|
 | "Faltan distancias de…" | Corre `python -m guia distancias` |
+| "Falta … .png" | Corre `python -m guia caratulas` |
+| WhatsApp muestra una carátula vieja o ninguna | La guarda por un tiempo. Prueba en otro chat o agrega `?1` al final de la dirección |
 | Un texto de `viaje.yaml` sale cortado | Tiene ` #`. Ponlo entre comillas |
 | No se ve un cambio en el computador | Reinicia `python -m guia servir` y recarga con `Ctrl+F5` |
 | No se ve un cambio en la página publicada | Revisa la pestaña Actions y espera hasta 10 minutos, porque GitHub guarda copias |

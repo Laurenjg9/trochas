@@ -42,17 +42,24 @@ Servicios externos, todos gratuitos y sin clave:
 .github/workflows/publicar.yml   Prueba y publica en cada cambio a main
 docs/                            Esta documentación
 guia/                            El programa que genera el sitio
-  __main__.py                    Órdenes: construir, servir, distancias
+  __main__.py                    Órdenes: construir, servir, distancias, caratulas
   datos.py                       Lee y valida viaje.yaml
   distancias.py                  Pide tiempos y rutas a OSRM
   construir.py                   Une datos y plantillas en sitio/
+  caratulas.py                   Dibuja la imagen que se ve al pegar un enlace
   plantillas/                    HTML con Jinja2
     inicio.html                  Lista de viajes
-    viaje.html                   Página de un viaje
-    portadas/                    Una ilustración SVG por viaje
+    viaje.html                   Base de las páginas de un viaje: portada, menú y Compartir
+    vistas/                      Contenido de cada página: itinerario, lugares, presupuesto y antes
+    cabeza.html                  Títulos, letras y datos para la vista previa del enlace
+    caratula.html                Diseño de la vista previa del enlace
+    portadas/                    Una ilustración SVG por viaje, con su PNG generado
   estatico/                      Lo que se copia tal cual al sitio
     motor.js                     Cálculos, sin tocar la página
-    guia.js                      Pinta la página y atiende los botones
+    comun.js                     Avisos cortos, guardado y copia sin señal
+    viaje.js                     El plan, deshacer y compartir. Lo usan las cuatro páginas del viaje
+    vista-*.js                   Pinta una página y atiende sus botones
+    inicio.js                    Lista de viajes: estado, archivar y Nueva trocha
     guia.css                     Estilos
     sw.js                        Permite abrir la guía sin señal
     vendor/                      Leaflet y SortableJS con sus licencias
@@ -66,6 +73,20 @@ sitio/                           Resultado, no se sube a git
 
 El nombre de la carpeta del viaje es su dirección: `viajes/villa-de-leyva-2027` se publica en `/villa-de-leyva-2027/`.
 
+## Páginas
+
+| Dirección | Plantilla | JavaScript |
+|---|---|---|
+| `/` | `inicio.html` | `inicio.js` |
+| `/<viaje>/` | `vistas/itinerario.html` | `vista-itinerario.js` |
+| `/<viaje>/lugares/` | `vistas/lugares.html` | `vista-lugares.js` |
+| `/<viaje>/presupuesto/` | `vistas/presupuesto.html` | `vista-presupuesto.js` |
+| `/<viaje>/antes/` | `vistas/antes.html` | `vista-antes.js` |
+
+Para agregar una página, súmala a `VISTAS` en `construir.py` y crea su plantilla y su `vista-<nombre>.js`. El menú y la copia sin señal la toman de ahí.
+
+Los archivos de `estatico/` se publican en una carpeta con una versión calculada de su contenido. Así un navegador nunca mezcla archivos de dos publicaciones.
+
 ## El motor de cálculo
 
 `guia/estatico/motor.js` no toca la página, así se puede probar con Node. Sus funciones principales:
@@ -77,6 +98,7 @@ El nombre de la carpeta del viaje es su dirección: `viajes/villa-de-leyva-2027`
 | `presupuesto` | Suma hospedaje, comida, gasolina, peajes, entradas e imprevistos |
 | `codificar` y `decodificar` | Pasan el plan a un enlace y lo leen de vuelta |
 | `limpiar` | Revisa todo lo que llega de un enlace o del navegador |
+| `momento` | Dice si el viaje está próximo, trocheando o terminado, y cuántos días faltan |
 
 ## Dónde se guarda lo que cambia cada persona
 
@@ -84,6 +106,10 @@ El nombre de la carpeta del viaje es su dirección: `viajes/villa-de-leyva-2027`
 |---|---|
 | `viaje:<carpeta>` | Plan, grupo, precios, autor, dirección y dígito de placa |
 | `viaje:<carpeta>:listas` | Casillas marcadas en Antes de salir |
+| `viaje:<carpeta>:propios` | Pendientes y cosas de la maleta que agregó la persona |
+| `trochas:archivados` | Viajes archivados |
+
+Los pasos para deshacer están en `sessionStorage` y se pierden al cerrar la pestaña. Los pendientes propios y los viajes archivados no van en el enlace.
 
 El enlace compartido lleva el plan después de `#p=`. Esa parte de la dirección no se envía a ningún servidor. El dígito de la placa no se incluye.
 

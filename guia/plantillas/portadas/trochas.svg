@@ -1,0 +1,15 @@
+<svg class="escena" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="t-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c6b"/><stop offset=".6" stop-color="#d9806a"/><stop offset="1" stop-color="#ffc58a"/></linearGradient>
+</defs>
+<path fill="url(#t-cielo)" d="M0 0h1600v700H0z"/>
+<circle cx="1215" cy="372" r="82" fill="#ffe7b0"/>
+<path d="M0 500 210 400l170 80 230-130 250 140 200-90 220 110 170-70 150 60v400H0z" fill="#8c5a6d"/>
+<path d="M0 580q220-110 430-30t380-60 400 60 390-60v410H0z" fill="#6d4157"/>
+<path d="M0 670q300-110 640-20t960-50v300H0z" fill="#1f6b4a"/>
+<path d="M0 770q420-100 820-20t780-40v190H0z" fill="#174f38"/>
+<path d="M560 900C700 820 1120 830 1080 760S690 720 780 664s330-18 300-62-150-30-120-62 90-22 86-42" fill="none" stroke="#c9764a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+<path d="M560 900C700 820 1120 830 1080 760S690 720 780 664s330-18 300-62-150-30-120-62 90-22 86-42" fill="none" stroke="#ffd9a8" stroke-width="15" stroke-linecap="round" stroke-dasharray="1 30"/>
+<g transform="translate(1046 498)"><path d="M0 0c-26-36-40-54-40-78a40 40 0 0 1 80 0c0 24-14 42-40 78z" fill="#b5371f"/><circle cy="-78" r="15" fill="#fff6ec"/></g>
+<g fill="#0f3a29"><path d="m250 800 46-120 46 120zM330 830l38-98 38 98zM1330 800l50-130 50 130zM1420 840l38-100 38 100z"/></g>
+</svg>

@@ -1,0 +1,10 @@
+{% extends "viaje.html" %}
+{% block contenido %}
+<section id="lugares" class="banda arena">
+  <h2>Qué hay para hacer</h2>
+  <p class="intro" id="imperdibles"></p>
+  <div class="filtros"><input type="search" id="buscar" placeholder="Buscar un lugar" aria-label="Buscar un lugar"><div id="tipos"></div></div>
+  <div id="fichas" class="fichas"></div>
+  <p class="nota">Precios y horarios consultados el {{ viaje.consultado_texto }}. Pueden cambiar en 2027, confirmen los que dicen “por confirmar”.</p>
+</section>
+{% endblock %}

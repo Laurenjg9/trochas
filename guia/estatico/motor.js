@@ -7,6 +7,16 @@ export const hora = m => {
 export const duracion = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
 export const pesos = n => '$' + Math.round(n).toLocaleString('es-CO').replace(/,/g, '.');
 
+// Cómo va el viaje hoy. Los días se cuentan con la fecha de Colombia, siempre UTC-5.
+export function momento(inicio, fin, ahora = Date.now()) {
+  const hoy = new Date(ahora - 5 * 36e5).toISOString().slice(0, 10);
+  if (hoy > fin) return { id: 'terminado', nombre: 'Terminado', cuenta: '' };
+  if (ahora >= Date.parse(inicio)) return { id: 'trocheando', nombre: 'Trocheando', cuenta: '' };
+  const dias = (Date.parse(inicio.slice(0, 10)) - Date.parse(hoy)) / 864e5;
+  return { id: 'proximo', nombre: 'Próximo', cuenta: dias > 1 ? `Faltan ${dias} días` : dias ? 'Falta un día' : 'Salimos hoy' };
+}
+export const van = (gente, perros) => `${gente} persona${gente === 1 ? '' : 's'}${perros ? ` y ${perros} perro${perros === 1 ? '' : 's'}` : ''}`;
+
 export const indice = v => Object.fromEntries([...v.lugares, ...v.comodines].map(x => [x.id, x]));
 
 export function franjas(lugar, dia) {
