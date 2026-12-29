@@ -15,6 +15,7 @@ button{cursor:pointer;font-weight:600}button:hover{border-color:currentColor}but
 .portada{position:relative;height:min(86vh,820px);min-height:540px;overflow:hidden;background:#0f4c6b;color:#fff}
 .escena{position:absolute;inset:0;width:100%;height:100%;display:block}
 .titulo{position:relative;padding:clamp(28px,6vh,64px) max(5vw,16px,(100vw - 1240px)/2) 0}
+.sitio{display:inline-block;font:400 24px/1 Caprasimo,Georgia,serif;color:#ffd9a8;text-decoration:none;padding:8px 0;margin-bottom:8px}.sitio:hover{text-decoration:underline}
 .titulo h1{font-size:clamp(46px,8.5vw,104px);margin:0 0 10px}.lema{font-size:clamp(18px,2vw,22px);max-width:30ch;line-height:1.35}
 .fechas{font-weight:700}.fechas span{display:inline-block;margin-left:8px;background:#fff;color:#0f4c6b;border-radius:99px;padding:3px 12px}.fechas span:empty{display:none}
 .bajo{position:absolute;bottom:14px;left:max(5vw,16px,(100vw - 1240px)/2);margin:0;color:#d8f6ef;font-weight:600}

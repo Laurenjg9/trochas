@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ viaje.titulo }}, guía de viaje</title>
+<title>{{ viaje.titulo }} | Trochas</title>
 <meta name="description" content="{{ viaje.resumen }}">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,6 +18,7 @@
 <header class="portada">
   {% include "portadas/" ~ viaje.portada %}
   <div class="titulo">
+    <a class="sitio" href="../">Trochas</a>
     <h1>{{ viaje.titulo }}</h1>
     <p class="lema">{{ viaje.subtitulo }}</p>
     <p class="fechas">{{ viaje.fechas_texto }} <span id="cuenta"></span></p>
@@ -94,7 +95,7 @@
 </section>
 </main>
 
-<footer class="banda pie"><p>Mapa y rutas de OpenStreetMap y OSRM. Los tiempos son estimados con tráfico de puente.</p><p><a href="../">Todos los viajes</a></p></footer>
+<footer class="banda pie"><p>Mapa y rutas de OpenStreetMap y OSRM. Los tiempos son estimados con tráfico de puente.</p><p><a href="../">Ver todos los viajes en Trochas</a></p></footer>
 
 <dialog id="hoja" aria-labelledby="hoja-t">
   <form method="dialog"><h2 id="hoja-t">Compartan su versión</h2>

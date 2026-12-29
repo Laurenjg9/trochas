@@ -1,4 +1,6 @@
-# Guías de viaje
+# Trochas
+
+https://laurenjg9.github.io/trochas/
 
 Guías interactivas para planear viajes en familia y con amigos. Python genera un sitio estático y GitHub Actions lo publica en GitHub Pages.
 
