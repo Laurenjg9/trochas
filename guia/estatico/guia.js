@@ -251,4 +251,8 @@ const faltan = Math.ceil((new Date(V.inicio) - Date.now()) / 864e5);
 $('cuenta').textContent = faltan > 1 ? `Faltan ${faltan} días` : faltan === 1 ? 'Salimos en un día' : '';
 
 pintar(); abrirEnlace();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js');
+// Con una sola visita queda guardada para abrirla sin señal
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('../sw.js').then(async () => {
+  const propios = performance.getEntriesByType('resource').map(r => r.name).filter(u => u.startsWith(location.origin) && !u.endsWith('/sw.js'));
+  await (await caches.open('guia-v1')).addAll([...new Set([location.origin + location.pathname, ...propios])]);
+}).catch(() => { /* sin guardado la guía funciona igual con red */ });
