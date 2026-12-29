@@ -1,0 +1,6 @@
+sitio/
+__pycache__/
+*.pyc
+.venv/
+privado*
+.claude/

@@ -1,0 +1,436 @@
+# Datos del viaje. Este es el ÚNICO archivo que hay que tocar para cambiar
+# lugares, precios u horarios. Precios en pesos colombianos.
+#
+# IMPORTANTE: el repositorio es público. No escribas aquí la dirección exacta
+# del hospedaje, placas, teléfonos personales ni nombres completos.
+
+titulo: Villa de Leyva
+subtitulo: Puente de Reyes entre fósiles, pozos turquesa y calles de piedra
+resumen: Cuatro días en Boyacá con familia y amigos. Armen el plan, muevan lo que quieran y miren cuánto cuesta.
+inicio: "2027-01-07T19:00:00-05:00"
+fechas_texto: Del 8 al 11 de enero de 2027
+frase_portada: Bajo este pueblo hubo un mar
+portada: villa-de-leyva.svg      # en guia/plantillas/portadas
+consultado_texto: 29 de diciembre de 2026
+
+centro: [5.6335, -73.5236]
+
+dias:
+  - {id: 0, fecha: 2027-01-07, nombre: Jueves 7, corto: Jue 7, titulo: Salida de noche, tipo: salida, hora: "19:00", color: "#3a3f7d"}
+  - {id: 1, fecha: 2027-01-08, nombre: Viernes 8, corto: Vie 8, titulo: Carretera y tardeo en el pueblo, tipo: ida, hora: "06:00", color: "#c2412d", temporada: semana}
+  - {id: 2, fecha: 2027-01-09, nombre: Sábado 9, corto: Sáb 9, titulo: Museos y sitios emblemáticos, tipo: normal, hora: "09:00", color: "#a8590a", temporada: finde}
+  - {id: 3, fecha: 2027-01-10, nombre: Domingo 10, corto: Dom 10, titulo: Naturaleza y desierto, tipo: normal, hora: "08:00", color: "#0b7285", temporada: finde}
+  - {id: 4, fecha: 2027-01-11, nombre: Lunes 11, corto: Lun 11, titulo: Regreso, tipo: regreso, hora: "06:30", color: "#2f6b3c", temporada: finde, festivo: true}
+
+# Horas y peajes desde cada ciudad hasta Ibagué, por trayecto y por carro.
+# Las horas son estimadas para viaje nocturno con tráfico de La Línea.
+origenes:
+  armenia:   {nombre: Armenia,   punto: [4.5339, -75.6810], km: 73,  horas: 2.25, peajes: 30100}
+  pereira:   {nombre: Pereira,   punto: [4.8133, -75.6961], km: 120, horas: 3.25, peajes: 43100}
+  manizales: {nombre: Manizales, punto: [5.0689, -75.5174], km: 170, horas: 4.25, peajes: 69100}
+  cali:      {nombre: Cali,      punto: [3.4516, -76.5320], km: 259, horas: 5.5,  peajes: 90100}
+
+ruta:
+  escala: {nombre: Ibagué, punto: [4.4389, -75.2322]}
+  nota_peajes: Tarifas de automóvil de 2026. Entre Tunja y Villa de Leyva puede haber un peaje más que no pudimos confirmar.
+  # Bogotá se usa para avisar del pico y placa
+  bogota: {nombre: Bogotá, punto: [4.6486, -74.0817]}
+  # Peajes Ibagué - Villa de Leyva por trayecto, automóvil (categoría I)
+  peajes:
+    - {nombre: Gualanday, valor: 15300}
+    - {nombre: Chicoral, valor: 16600}
+    - {nombre: Chinauta, valor: 19700}
+    - {nombre: Chusacá, valor: 19700}
+    - {nombre: Andes (Autopista Norte), valor: 16100}
+    - {nombre: El Roble, valor: 12400}
+    - {nombre: Albarracín, valor: 12400}
+
+hospedaje:
+  nombre: Cabañas en Villa de Leyva
+  zona: Carrera 8, al norte del centro
+  punto: [5.6360, -73.5190]   # aproximado a propósito
+  checkin: "15:00"
+
+presupuesto:
+  adultos: 4
+  ninos: 0
+  carros: 1
+  km_galon: 40
+  gasolina: 16331
+  noche_ibague: 70000     # por persona, estimado
+  noche_villa: 0          # total del grupo por noche; 0 = falta el dato
+  noches_villa: 3
+  nota: "Niños: tarifa de 8 a 17 años en Casa Terracota."
+  comida: 90000           # por persona y por día, estimado
+  dias_comida: 4
+  imprevistos: 0.10
+
+# horario: por día de la semana (lun mar mie jue vie sab dom fes). Cada franja
+# es [abre, cierra]. Un día que falta en la lista = cerrado.
+# Si no hay "horario", el sitio está siempre abierto.
+# certeza: oficial (sitio propio o turismo oficial) | tercero | confirmar
+lugares:
+  - id: puente-boyaca
+    nombre: Puente de Boyacá
+    tipo: historia
+    imperdible: true
+    punto: [5.4505, -73.4303]
+    zona: En la vía Bogotá - Tunja
+    minutos: 45
+    precio: [0, 0]
+    certeza: tercero
+    descripcion: El puente donde se selló la independencia, con el monumento a Bolívar y la llama eterna. Queda de camino, así que no cuesta desvío.
+    consejo: Hasta el 16 de enero tiene alumbrado navideño con entrada gratis, desde las 3 p. m. El viernes va hasta las 3 a. m. Parqueadero cerca de $20.000.
+    fuente: https://lakalle.bluradio.com/sociedad/informacion-de-servicio/ruta-de-luces-de-navidad-por-boyaca-2026-mapa-precios-y-parqueadero-para-ir-desde-bogota-so35
+
+  - id: plaza-mayor
+    nombre: Plaza Mayor
+    tipo: historia
+    imperdible: true
+    punto: [5.6335, -73.5236]
+    zona: Centro
+    minutos: 60
+    precio: [0, 0]
+    certeza: oficial
+    descripcion: 14.000 m² de piedra rodeados de casas blancas, una de las plazas más grandes del país.
+    consejo: Al atardecer la luz pega de lado y se llena de gente. Lleven zapato plano, el empedrado es serio.
+    fuente: https://www.villadeleyva-boyaca.gov.co/MiMunicipio/paginas/sitios-de-interes.aspx
+
+  - id: casa-ricaurte
+    nombre: Casa Museo Antonio Ricaurte
+    tipo: museo
+    imperdible: true
+    punto: [5.63435, -73.52078]
+    zona: "Centro, Calle 15 # 8-17"
+    minutos: 40
+    precio: [0, 0]
+    horario:
+      mie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      jue: [["09:00", "12:00"], ["14:00", "17:00"]]
+      vie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      sab: [["09:00", "12:00"], ["14:00", "17:00"]]
+      dom: [["09:00", "12:00"], ["14:00", "17:00"]]
+    certeza: confirmar
+    telefono: "318 661 8807"
+    descripcion: La casa natal del héroe de San Mateo, restaurada por la Fuerza Aérea, con patio y sala de historia.
+    consejo: Las fuentes no coinciden en los días de apertura. Llamen antes de ir.
+    fuente: https://us.trip.com/travel-guide/attraction/villa-de-leyva/casa-museo-capitan-antonio-ricaurte-50701149
+
+  - id: pozos-azules
+    nombre: Pozos Azules
+    tipo: naturaleza
+    imperdible: true
+    punto: [5.62617, -73.5493]
+    zona: Km 3 vía al Fósil
+    minutos: 90
+    precio: [20000, 20000]
+    horario: {todos: [["08:00", "16:00"]]}
+    certeza: oficial
+    descripcion: Pozos de agua turquesa en medio de la tierra seca. El color viene de los minerales.
+    consejo: Vayan temprano, hay poca sombra. No se puede nadar. Otras fuentes dicen $15.000, lleven efectivo.
+    fuente: https://www.villadeleyva.com.co/atractivo_turistico/pozos-azules
+
+  - id: fosil
+    nombre: Museo Comunitario El Fósil
+    tipo: museo
+    imperdible: true
+    punto: [5.63706, -73.55862]
+    zona: Vereda Monquirá, vía a Santa Sofía
+    minutos: 60
+    precio: [25000, 15000]
+    horario: {todos: [["08:00", "18:00"]]}
+    certeza: oficial
+    telefono: "316 471 4419"
+    descripcion: Un reptil marino de unos 7 metros, en el mismo lugar donde lo hallaron en 1977. El museo es de la vereda.
+    consejo: Reservan por WhatsApp. Está a minutos de los Pozos Azules, háganlos seguidos.
+    fuente: https://museocomunitarioelfosil.com/
+
+  - id: casa-narino
+    nombre: Casa Museo Antonio Nariño
+    tipo: museo
+    imperdible: true
+    punto: [5.63209, -73.52497]
+    zona: Centro
+    minutos: 45
+    precio: [0, 0]
+    horario:
+      lun: [["09:00", "12:00"], ["14:00", "17:00"]]
+      mar: [["09:00", "12:00"], ["14:00", "17:00"]]
+      mie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      jue: [["09:00", "12:00"], ["14:00", "17:00"]]
+      vie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      sab: [["09:00", "12:00"], ["14:00", "17:00"]]
+      dom: [["09:00", "15:00"]]
+    certeza: oficial
+    descripcion: La última casa del traductor de los Derechos del Hombre.
+    consejo: Cierra al mediodía entre semana y el sábado. El domingo va de corrido hasta las 3 p. m.
+    fuente: https://www.instagram.com/stories/highlights/18056393233974971/?hl=es
+
+  - id: casa-terracota
+    nombre: Casa Terracota
+    tipo: arquitectura
+    imperdible: true
+    punto: [5.6348, -73.53654]
+    zona: Vereda Monquirá, a 1,5 km de la plaza
+    minutos: 75
+    precio: [43000, 25000]
+    precio_semana: [40000, 24000]
+    horario:
+      lun: [["10:00", "16:50"]]
+      mar: [["09:30", "16:50"]]
+      jue: [["09:30", "16:50"]]
+      vie: [["09:30", "16:50"]]
+      sab: [["09:30", "16:50"]]
+      dom: [["09:30", "16:50"]]
+      fes: [["09:30", "16:50"]]
+    certeza: oficial
+    descripcion: Una casa entera de barro cocido, llamada la cerámica más grande del mundo.
+    consejo: Tarifa autoguiada de temporada alta 2026. Guiada cuesta $50.000 en fin de semana. Menores de 7 gratis, mayores de 60 pagan $38.000.
+    fuente: https://casaterracota.com/tarifas/
+
+  - id: parque-ricaurte
+    nombre: Parque Antonio Ricaurte
+    tipo: historia
+    punto: [5.63498, -73.52094]
+    zona: Centro
+    minutos: 25
+    precio: [0, 0]
+    certeza: oficial
+    descripcion: Parque tranquilo con árboles grandes, junto a la casa natal de Ricaurte.
+    consejo: Buen descanso entre museos, sobre todo con niños.
+    fuente: https://www.villadeleyva-boyaca.gov.co/MiMunicipio/paginas/sitios-de-interes.aspx
+
+  - id: tierra-colores
+    nombre: Ecoparque Tierra de Colores
+    tipo: aventura
+    punto: [5.5840, -73.5420]
+    aproximado: true
+    zona: Sáchica, a unos 15 min
+    minutos: 120
+    precio: null
+    horario_texto: Por confirmar
+    certeza: confirmar
+    descripcion: Ecoparque con un tobogán arcoíris que presentan como el más largo de Boyacá.
+    consejo: No publican precio ni horario. El pin está en el pueblo de Sáchica, pidan la ubicación exacta.
+    fuente: https://www.semana.com/turismo/articulo/a-15-minutos-de-villa-de-leyva-el-tobogan-de-colores-que-se-ha-vuelto-viral-en-redes-es-el-mas-largo-de-boyaca/202625/
+
+  - id: mesopotamia
+    nombre: Hotel Molino de Mesopotamia
+    tipo: naturaleza
+    punto: [5.63586, -73.51888]
+    zona: Norte del centro, cerca de las cabañas
+    minutos: 90
+    precio: [15000, 15000]
+    horario_texto: No publicado
+    certeza: tercero
+    descripcion: Molino colonial con jardines y una piscina natural de agua de montaña.
+    consejo: Pasadía desde $15.000 según prensa. El agua es fría. Pregunten si reciben visitantes en puente.
+    fuente: https://www.colombia.com/turismo/noticias/que-hacer-en-villa-de-leyva-en-el-puente-festivo-de-junio-planes-comida-y-precios-586602
+
+  - id: paleontologico
+    nombre: Museo Paleontológico
+    tipo: museo
+    punto: [5.64363, -73.51643]
+    zona: A 1,5 km, vía a Arcabuco
+    minutos: 60
+    precio: [10000, 10000]
+    horario:
+      lun: [["09:00", "12:00"]]
+      mar: [["09:00", "12:00"], ["14:00", "17:00"]]
+      mie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      jue: [["09:00", "12:00"], ["14:00", "17:00"]]
+      vie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      sab: [["09:00", "12:00"], ["14:00", "17:00"]]
+      dom: [["09:00", "15:00"]]
+      fes: [["09:00", "15:00"]]
+    certeza: oficial
+    descripcion: El museo de la Universidad Nacional, con reptiles marinos, amonitas y un jardín de plantas de linaje antiguo.
+    consejo: Solo aceptan datáfono. En temporada alta recomiendan reservar.
+    fuente: https://ciencias.bogota.unal.edu.co/museos_y_centros/museo_paleontologico_de_villa_de_leyva/
+
+  - id: acuna
+    nombre: Museo Luis Alberto Acuña
+    tipo: museo
+    punto: [5.63442, -73.52367]
+    zona: Plaza Mayor
+    minutos: 45
+    precio: [18000, 18000]
+    horario:
+      lun: [["09:00", "17:30"]]
+      mar: [["09:00", "17:30"]]
+      jue: [["09:00", "17:30"]]
+      vie: [["09:00", "17:30"]]
+      sab: [["09:00", "17:30"]]
+      dom: [["09:00", "17:30"]]
+    certeza: tercero
+    telefono: "608 732 0422"
+    descripcion: La casa del pintor, con murales muiscas y dinosaurios en el patio.
+    consejo: Está sobre la plaza. El precio es de agosto de 2026.
+    fuente: https://www.villadeleyva.com.co/atractivo_turistico/casa-museo-luis-alberto-acuna
+
+  - id: casa-viviente
+    nombre: Casa viviente de rupestre
+    tipo: arte
+    punto: null
+    zona: Ubicación por confirmar
+    minutos: 45
+    precio: null
+    horario_texto: Por confirmar
+    certeza: confirmar
+    descripcion: No encontramos este lugar en ninguna fuente. ¿De dónde salió el dato?
+    consejo: Si buscaban arte rupestre, hay pinturas muiscas en Sáchica, a unos 6 km.
+
+  - id: observatorio
+    nombre: Observatorio Astronómico Zaquencipá
+    tipo: naturaleza
+    punto: [5.68252, -73.59354]
+    zona: A 14,5 km, vía al convento Ecce Homo
+    minutos: 120
+    precio: [25000, 25000]
+    horario: {todos: [["19:00", "23:00"]]}
+    certeza: confirmar
+    descripcion: Noche de telescopios bajo uno de los cielos más limpios del país, con museo del espacio.
+    consejo: Es con cita previa y mínimo de personas. El precio es antiguo. Lleven chaqueta gruesa.
+    fuente: https://goboy.com.co/listing/observatorio-astronomico-de-zaquencipa-3/
+
+  - id: museo-chocolate
+    nombre: Museo del Chocolate
+    tipo: comida
+    horario_texto: No publicado
+    punto: [5.63357, -73.52275]
+    zona: Centro, a una cuadra de la plaza
+    minutos: 50
+    precio: [0, 0]
+    certeza: tercero
+    descripcion: Salón de onces, tienda y pequeña muestra sobre el cacao.
+    consejo: Se entra gratis si consumen. Una reseña dice que sin factura cobran $10.000.
+    fuente: https://museodelchocolate.com.co/
+
+  - id: el-pescador
+    nombre: El Pescador Pastelería
+    tipo: comida
+    horario_texto: No publicado
+    punto: [5.6329, -73.5219]
+    zona: "Centro, Calle 13 # 7-72"
+    minutos: 40
+    precio: [0, 0]
+    certeza: tercero
+    descripcion: Panadería y pastelería artesanal de dos hermanos. Recomiendan el croissant de almendras y el merengón de guanábana.
+    consejo: Un listado dice que solo abre de viernes a domingo, justo cuando están ustedes.
+    fuente: https://www.tripadvisor.com/Restaurant_Review-g676524-d19127605-Reviews-El_Pescador_Pasteleria-Villa_de_Leyva_Boyaca_Department.html
+
+  - id: casa-blanca
+    nombre: Casa Blanca Restaurante
+    tipo: comida
+    horario_texto: No publicado
+    punto: [5.63245, -73.52146]
+    zona: Centro
+    minutos: 75
+    precio: [0, 0]
+    certeza: confirmar
+    descripcion: Restaurante de la lista del grupo, a dos cuadras de la plaza.
+    consejo: En puente se llena. Reserven o lleguen antes de las 12:30.
+
+  - id: infiernito
+    nombre: El Infiernito
+    tipo: historia
+    extra: true
+    punto: [5.64739, -73.55865]
+    zona: Vereda Monquirá, cerca de El Fósil
+    minutos: 45
+    precio: [12000, 12000]
+    horario:
+      mar: [["09:00", "12:00"], ["14:00", "17:00"]]
+      mie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      jue: [["09:00", "12:00"], ["14:00", "17:00"]]
+      vie: [["09:00", "12:00"], ["14:00", "17:00"]]
+      sab: [["09:00", "13:00"], ["14:00", "16:00"]]
+      dom: [["09:00", "13:00"], ["14:00", "16:00"]]
+      fes: [["09:00", "13:00"], ["14:00", "16:00"]]
+    certeza: tercero
+    descripcion: Monolitos muiscas alineados como calendario solar. Queda a 5 minutos de El Fósil.
+    consejo: No estaba en su lista, pero cae de paso el día de naturaleza.
+    fuente: https://www.civitatis.com/es/villa-de-leyva/excursion-molino-primavera-infiernito/
+
+  - id: raquira
+    nombre: Ráquira
+    tipo: arte
+    extra: true
+    punto: [5.5386, -73.6325]
+    zona: A unos 25 km
+    minutos: 120
+    precio: [0, 0]
+    certeza: tercero
+    descripcion: Pueblo de fachadas de colores y talleres de barro, bueno para comprar artesanías.
+    consejo: Pide medio día. Cámbienlo por Tierra de Colores si prefieren compras.
+    fuente: https://vivex.com.co/que-hacer-en-villa-de-leyva/
+
+# Paradas sin lugar fijo
+comodines:
+  - {id: checkin, nombre: Check-in en las cabañas, minutos: 30, abre: "15:00", enHospedaje: true}
+  - {id: almuerzo, nombre: Almuerzo, minutos: 60}
+  - {id: cena, nombre: Cena, minutos: 75}
+  - {id: descanso, nombre: Descanso en las cabañas, minutos: 60, enHospedaje: true}
+
+planes:
+  - id: propuesto
+    nombre: El plan propuesto
+    texto: El orden que ya tenían, con los siete imperdibles.
+    dias:
+      1: {hora: "06:00", paradas: [puente-boyaca, almuerzo, checkin, plaza-mayor, museo-chocolate, cena]}
+      2: {hora: "09:00", paradas: [casa-narino, casa-ricaurte, el-pescador, acuna, casa-blanca, casa-terracota]}
+      3: {hora: "08:00", paradas: [pozos-azules, fosil, infiernito, almuerzo, tierra-colores]}
+      4: {hora: "06:30", paradas: []}
+  - id: relajado
+    nombre: Sin afán
+    texto: Solo los imperdibles, con mañanas largas y siesta.
+    dias:
+      1: {hora: "07:00", paradas: [puente-boyaca, almuerzo, checkin, plaza-mayor, cena]}
+      2: {hora: "10:00", paradas: [casa-narino, casa-ricaurte, casa-blanca, descanso, casa-terracota]}
+      3: {hora: "09:30", paradas: [pozos-azules, fosil, almuerzo, mesopotamia]}
+      4: {hora: "07:00", paradas: []}
+  - id: completo
+    nombre: Verlo todo
+    texto: Todos los museos y una noche de telescopios. Días largos.
+    dias:
+      1: {hora: "05:30", paradas: [puente-boyaca, almuerzo, checkin, plaza-mayor, parque-ricaurte, museo-chocolate, cena]}
+      2: {hora: "09:00", paradas: [casa-narino, casa-ricaurte, el-pescador, acuna, casa-blanca, casa-terracota, [descanso, 120], cena, observatorio]}
+      3: {hora: "08:00", paradas: [pozos-azules, fosil, infiernito, paleontologico, almuerzo, tierra-colores, mesopotamia]}
+      4: {hora: "06:30", paradas: []}
+
+avisos:
+  - titulo: El viernes 8 hay pico y placa en Bogotá
+    texto: Rige de 6 a. m. a 9 p. m. para carros particulares. Escriban el último dígito de la placa en el presupuesto y la guía les dice si les toca.
+    fuente: https://picoyplacabogota.com.co/pico-y-placa-bogota/enero-2027
+  - titulo: El lunes 11 es festivo de regreso
+    texto: Para entrar a Bogotá hay pico y placa regional. De 12 m. a 4 p. m. entran placas pares, y de 4 a 8 p. m. impares. Antes del mediodía entra cualquiera, por eso el plan sale a las 6:30 a. m.
+    fuente: https://canaltrece.com.co/noticias/pico-y-placa-regional-bogota/
+  - titulo: El Puente de Boyacá sigue iluminado
+    texto: El alumbrado va hasta el 16 de enero y abre a las 3 p. m. Si el viernes van retrasados, llegar de noche tiene premio.
+    fuente: https://lakalle.bluradio.com/sociedad/informacion-de-servicio/ruta-de-luces-de-navidad-por-boyaca-2026-mapa-precios-y-parqueadero-para-ir-desde-bogota-so35
+
+pendientes:
+  - Reservar la noche del 7 en Ibagué, con llegada tarde
+  - Confirmar el valor total de las cabañas y pasarlo al presupuesto
+  - Llamar a la Casa Ricaurte para confirmar horario (318 661 8807)
+  - Pedir precio, horario y ubicación a Tierra de Colores
+  - Reservar el observatorio si quieren la noche de telescopios
+  - Averiguar qué es la Casa viviente de rupestre
+  - Reservar mesa en Casa Blanca para el sábado
+
+maleta:
+  - Chaqueta gruesa, las noches bajan bastante
+  - Bloqueador, gorra y agua para el desierto
+  - Zapato cerrado de suela plana para el empedrado
+  - Efectivo para entradas y parqueaderos
+  - Tarjeta, el Paleontológico solo recibe datáfono
+  - SOAT, revisión técnico-mecánica y kit de carretera
+  - Vestido de baño si van a Mesopotamia
+
+# Restricciones de Bogotá por día del viaje: último dígito de placa que NO pasa
+pico_placa:
+  1:
+    - {desde: "06:00", hasta: "21:00", digitos: [1, 2, 3, 4, 5]}
+  4:
+    - {desde: "12:00", hasta: "16:00", digitos: [1, 3, 5, 7, 9]}
+    - {desde: "16:00", hasta: "20:00", digitos: [0, 2, 4, 6, 8]}
