@@ -19,8 +19,8 @@ export function franjas(lugar, dia) {
 export function estadoDePlan(v, id) {
   const p = v.planes.find(x => x.id === id) || v.planes[0], b = v.presupuesto;
   return {
-    origen: Object.keys(v.origenes)[0], adultos: b.adultos, ninos: b.ninos, carros: b.carros, kmGalon: b.km_galon,
-    comida: b.comida, nocheEscala: b.noche_ibague, nocheVilla: b.noche_villa, placa: null, autor: '', direccion: '',
+    origen: b.origen, adultos: b.adultos, ninos: b.ninos, perros: b.perros, carros: b.carros, kmGalon: b.km_galon,
+    comida: b.comida, nocheEscala: b.noche_ibague, cabanas: b.cabanas.total, placa: null, autor: '', direccion: '',
     dias: v.dias.map(d => ({ hora: p.dias[d.id]?.hora || d.hora, paradas: (p.dias[d.id]?.paradas || []).map(i => Array.isArray(i) ? [...i] : [i, null]) })),
   };
 }
@@ -83,7 +83,7 @@ export function calcularDia(v, e, i) {
 export function precio(l, dia) { return dia?.temporada === 'semana' && l.precio_semana || l.precio; }
 
 export function presupuesto(v, e) {
-  const L = indice(v), b = v.presupuesto, o = v.origenes[e.origen], gente = e.adultos + e.ninos;
+  const L = indice(v), b = v.presupuesto, c = b.cabanas, o = v.origenes[e.origen], gente = e.adultos + e.ninos;
   let entradas = 0; const sinPrecio = [], detalle = [], vistos = new Set();
   e.dias.forEach((d, i) => d.paradas.forEach(([id]) => {
     const l = L[id];
@@ -97,8 +97,10 @@ export function presupuesto(v, e) {
   }));
   const km = v.dias.reduce((s, _, i) => s + calcularDia(v, e, i).km, 0);
   const peajes = 2 * (o.peajes + v.ruta.peajes.reduce((s, p) => s + p.valor, 0)) * e.carros;
+  const extra = Math.max(0, gente - c.incluye), van = `${c.noches} noches`;
   const partes = [
-    { id: 'hospedaje', nombre: 'Cabañas', valor: e.nocheVilla * b.noches_villa, nota: e.nocheVilla ? `${b.noches_villa} noches` : 'Falta el valor' },
+    { id: 'hospedaje', nombre: 'Cabañas', valor: e.cabanas && e.cabanas + extra * c.adicional, nota: !e.cabanas ? 'Falta el valor' : extra ? `${van}, ${extra} adicional${extra > 1 ? 'es' : ''}` : van },
+    ...(e.perros ? [{ id: 'perros', nombre: 'Perros en las cabañas', valor: e.perros * c.perro_noche * c.noches, nota: `${e.perros} por ${van}` }] : []),
     { id: 'escala', nombre: `Noche en ${v.ruta.escala.nombre}`, valor: e.nocheEscala * gente, nota: 'Estimado' },
     { id: 'comida', nombre: 'Comida', valor: e.comida * gente * b.dias_comida, nota: `${b.dias_comida} días` },
     { id: 'gasolina', nombre: 'Gasolina', valor: km / e.kmGalon * b.gasolina * e.carros, nota: `${Math.round(km)} km en total` },
@@ -116,16 +118,18 @@ const limite = (n, a, b, def) => Number.isFinite(n = Number(n)) ? Math.min(b, Ma
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 
-export const codificar = e => b64(JSON.stringify([1, e.origen, e.adultos, e.ninos, e.carros, e.kmGalon, e.comida, e.nocheEscala,
-  e.nocheVilla, e.autor, e.direccion, e.dias.map(d => [d.hora, d.paradas.map(([i, m]) => m ? [i, m] : i)])]));
+export const codificar = e => b64(JSON.stringify([2, e.origen, e.adultos, e.ninos, e.carros, e.kmGalon, e.comida, e.nocheEscala,
+  e.cabanas, e.autor, e.direccion, e.dias.map(d => [d.hora, d.paradas.map(([i, m]) => m ? [i, m] : i)]), e.perros]));
 
 // Todo lo que llega de un enlace o del navegador se revisa antes de usarlo.
 export function limpiar(v, x) {
+  // Un plan de antes de conocer el grupo real trae el supuesto inicial: 4 desde Armenia
+  if (x.cabanas === undefined && x.origen === 'armenia' && x.adultos === 4) x = { ...x, origen: undefined, adultos: undefined };
   const base = estadoDePlan(v), L = indice(v), num = (k, a, b) => Math.round(limite(x[k], a, b, base[k]));
   return {
     origen: Object.hasOwn(v.origenes, x.origen) ? x.origen : base.origen,
-    adultos: num('adultos', 1, 40), ninos: num('ninos', 0, 40), carros: num('carros', 1, 10), kmGalon: num('kmGalon', 5, 150),
-    comida: num('comida', 0, 2e6), nocheEscala: num('nocheEscala', 0, 5e6), nocheVilla: num('nocheVilla', 0, 5e7),
+    adultos: num('adultos', 1, 40), ninos: num('ninos', 0, 40), perros: num('perros', 0, 10), carros: num('carros', 1, 10), kmGalon: num('kmGalon', 5, 150),
+    comida: num('comida', 0, 2e6), nocheEscala: num('nocheEscala', 0, 5e6), cabanas: num('cabanas', 0, 5e7),
     placa: Number.isInteger(x.placa) && x.placa >= 0 && x.placa <= 9 ? x.placa : null,
     autor: String(x.autor || '').slice(0, 40), direccion: String(x.direccion || '').slice(0, 120),
     dias: v.dias.map((d, i) => {
@@ -141,9 +145,10 @@ export function limpiar(v, x) {
 
 export function decodificar(v, texto) {
   try {
-    const [ver, origen, adultos, ninos, carros, kmGalon, comida, nocheEscala, nocheVilla, autor, direccion, dias] = JSON.parse(deB64(texto));
-    if (ver !== 1) return null;
-    return limpiar(v, { origen, adultos, ninos, carros, kmGalon, comida, nocheEscala, nocheVilla, autor, direccion,
+    const [ver, origen, adultos, ninos, carros, kmGalon, comida, nocheEscala, valor, autor, direccion, dias, perros] = JSON.parse(deB64(texto));
+    if (ver !== 1 && ver !== 2) return null;
+    const cabanas = ver === 1 ? undefined : valor; // la versión 1 llevaba el precio por noche
+    return limpiar(v, { origen, adultos, ninos, carros, kmGalon, comida, nocheEscala, cabanas, perros, autor, direccion,
       dias: dias.map(([hora, p]) => ({ hora, paradas: p.map(x => Array.isArray(x) ? x : [x, null]) })) });
   } catch { return null; }
 }

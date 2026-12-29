@@ -52,14 +52,20 @@ hospedaje:
   checkin: "15:00"
 
 presupuesto:
-  adultos: 4
+  origen: pereira
+  adultos: 3              # uno está por confirmar
   ninos: 0
+  perros: 2
   carros: 1
   km_galon: 40
   gasolina: 16331
   noche_ibague: 70000     # por persona, estimado
-  noche_villa: 0          # total del grupo por noche; 0 = falta el dato
-  noches_villa: 3
+  cabanas:
+    total: 754000         # todas las noches, hasta "incluye" personas; 0 = falta el dato
+    noches: 3
+    incluye: 3
+    adicional: 150000     # cada persona de más, por todas las noches
+    perro_noche: 20000    # cada perro, por noche
   nota: "Niños: tarifa de 8 a 17 años en Casa Terracota."
   comida: 90000           # por persona y por día, estimado
   dias_comida: 4
@@ -186,6 +192,7 @@ lugares:
     certeza: oficial
     descripcion: Una casa entera de barro cocido, llamada la cerámica más grande del mundo.
     consejo: Tarifa autoguiada de temporada alta 2026. Guiada cuesta $50.000 en fin de semana. Menores de 7 gratis, mayores de 60 pagan $38.000.
+    perros: Solo afuera y con correa
     fuente: https://casaterracota.com/tarifas/
 
   - id: parque-ricaurte
@@ -409,9 +416,15 @@ avisos:
     texto: El alumbrado va hasta el 16 de enero y abre a las 3 p. m. Si el viernes van retrasados, llegar de noche tiene premio.
     fuente: https://lakalle.bluradio.com/sociedad/informacion-de-servicio/ruta-de-luces-de-navidad-por-boyaca-2026-mapa-precios-y-parqueadero-para-ir-desde-bogota-so35
 
+  - titulo: Los perros no entran a Casa Terracota
+    texto: Pueden estar afuera, con correa y siempre con alguien, así que toca turnarse para ver la casa por dentro. De los demás sitios no encontramos una regla publicada. Pregunten antes de ir.
+    fuente: https://casaterracota.com/protocolo-de-visita/
+
 pendientes:
-  - Reservar la noche del 7 en Ibagué, con llegada tarde
-  - Confirmar el valor total de las cabañas y pasarlo al presupuesto
+  - Confirmar cuántas personas van
+  - Reservar la noche del 7 en Ibagué, con llegada tarde y donde reciban a los 2 perros
+  - Preguntar en las cabañas si los perros pueden quedarse solos durante las visitas
+  - Preguntar en Pozos Azules, El Fósil y los demás museos si dejan entrar perros
   - Llamar a la Casa Ricaurte para confirmar horario (318 661 8807)
   - Pedir precio, horario y ubicación a Tierra de Colores
   - Reservar el observatorio si quieren la noche de telescopios
@@ -419,6 +432,7 @@ pendientes:
   - Reservar mesa en Casa Blanca para el sábado
 
 maleta:
+  - Carné de vacunas de los perros, correa, bolsas, agua y su comida
   - Chaqueta gruesa, las noches bajan bastante
   - Bloqueador, gorra y agua para el desierto
   - Zapato cerrado de suela plana para el empedrado

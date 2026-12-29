@@ -158,23 +158,24 @@ function pintarFichas() {
   const lista = V.lugares.filter(l => (filtro === 'todos' || (filtro === 'imperdible' ? l.imperdible : filtro === 'libre' ? !donde[l.id] : l.tipo === filtro)) && (!q || plano(l.nombre + l.zona + l.descripcion).includes(q)));
   $('fichas').innerHTML = lista.map(l => `<article class="ficha"><div class="marcas">${l.imperdible ? '<span class="marca">Imperdible</span>' : ''}${l.extra ? '<span class="marca idea">Idea extra</span>' : ''}${l.certeza === 'confirmar' ? '<span class="marca duda">Por confirmar</span>' : ''}</div>
     <div><h3>${esc(l.nombre)}</h3><p class="sub">${esc(l.zona)}</p></div><p>${esc(l.descripcion)}</p>
-    <dl><dt>Horario</dt><dd>${horarios(l)}</dd><dt>Entrada</dt><dd>${precioTexto(l)}</dd><dt>Visita</dt><dd>${duracion(l.minutos)}</dd></dl>
+    <dl><dt>Horario</dt><dd>${horarios(l)}</dd><dt>Entrada</dt><dd>${precioTexto(l)}</dd><dt>Visita</dt><dd>${duracion(l.minutos)}</dd>${l.perros ? `<dt>Perros</dt><dd>${esc(l.perros)}</dd>` : ''}</dl>
     <p>${esc(l.consejo)}</p><p class="sub">${l.fuente ? `<a href="${esc(l.fuente)}" target="_blank" rel="noopener">${CERTEZA[l.certeza]}</a>` : CERTEZA[l.certeza]}${l.telefono ? `, <a href="tel:+57${l.telefono.replace(/\D/g, '')}">${esc(l.telefono)}</a>` : ''}</p>
     <div class="poner" role="group" aria-label="Días para ${esc(l.nombre)}">${VIAJE.map(d => `<button type="button" id="p-${l.id}-${d.id}" data-l="${l.id}" data-d="${d.id}" style="--c:${d.color}" aria-pressed="${!!donde[l.id]?.has(d.id)}">${esc(d.corto)}</button>`).join('')}</div></article>`).join('') || '<p>Ningún lugar coincide con la búsqueda.</p>';
 }
 
 // --- Presupuesto
-const CAMPOS = ['adultos', 'ninos', 'carros', 'kmGalon', 'nocheVilla', 'nocheEscala', 'comida'];
+const CAMPOS = ['adultos', 'ninos', 'perros', 'carros', 'kmGalon', 'cabanas', 'nocheEscala', 'comida'];
 function pintarPresupuesto() {
   const p = presupuesto(V, E), max = Math.max(...p.partes.map(x => x.valor)), g = E.adultos + E.ninos;
   $('persona').textContent = pesos(Math.round(p.persona / 1000) * 1000);
   $('grupo').textContent = `${pesos(Math.round(p.total / 1000) * 1000)} para ${g} persona${g > 1 ? 's' : ''} en ${E.carros} carro${E.carros > 1 ? 's' : ''}, saliendo desde ${V.origenes[E.origen].nombre}.`;
+  $('cambio').textContent = [-1, 1].filter(n => E.adultos + n > 0).map(n => `Si son ${g + n}, ${pesos(Math.round(presupuesto(V, { ...E, adultos: E.adultos + n }).persona / 1000) * 1000)} por persona.`).join(' ');
   $('barras').innerHTML = p.partes.map(x => `<div class="barra"><span>${esc(x.nombre)}<small>${esc(x.nota)}</small></span><i style="width:${max ? x.valor / max * 100 : 0}%"></i><b>${pesos(x.valor)}</b></div>`).join('');
-  const f = []; if (!E.nocheVilla) f.push('el valor de las cabañas'); if (p.sinPrecio.length) f.push(`la entrada a ${p.sinPrecio.join(' y ')}`);
+  const f = []; if (!E.cabanas) f.push('el valor de las cabañas'); if (E.perros) f.push(`lo que cobren por los perros en ${V.ruta.escala.nombre}`); if (p.sinPrecio.length) f.push(`la entrada a ${p.sinPrecio.join(' y ')}`);
   $('faltan').textContent = f.length ? `El total todavía no incluye ${f.join(' ni ')}.` : '';
   const filas = xs => xs.map(([a, b]) => `<p><span>${esc(a)}</span><b>${pesos(b)}</b></p>`).join('');
   $('detalle').innerHTML = `<h4>Entradas del grupo</h4>${filas(p.entradas) || '<p>Nada de pago en este plan</p>'}<h4>Peajes por trayecto y carro</h4>${filas([[`${V.origenes[E.origen].nombre} a ${V.ruta.escala.nombre} (estimado)`, V.origenes[E.origen].peajes], ...V.ruta.peajes.map(x => [x.nombre, x.valor])])}<p class="nota">${esc(V.ruta.nota_peajes)}</p>`;
-  CAMPOS.forEach(k => { if (document.activeElement !== $(k)) $(k).value = k === 'nocheVilla' && !E[k] ? '' : E[k]; });
+  CAMPOS.forEach(k => { if (document.activeElement !== $(k)) $(k).value = k === 'cabanas' && !E[k] ? '' : E[k]; });
   $('origen').value = E.origen; $('placa').value = E.placa ?? '';
 }
 
@@ -229,7 +230,7 @@ $('origen').innerHTML = Object.entries(V.origenes).map(([k, o]) => `<option valu
 $('ajustes').onsubmit = e => e.preventDefault();
 $('ajustes').onchange = e => {
   const k = e.target.id, x = e.target.value;
-  cambiar(s => { Object.assign(s, limpiar(V, { ...s, [k]: k === 'origen' ? x : k === 'placa' ? (x === '' ? null : +x) : x === '' ? (k === 'nocheVilla' ? 0 : s[k]) : +x })); });
+  cambiar(s => { Object.assign(s, limpiar(V, { ...s, [k]: k === 'origen' ? x : k === 'placa' ? (x === '' ? null : +x) : x === '' ? (k === 'cabanas' ? 0 : s[k]) : +x })); });
 };
 
 // --- Compartir
@@ -246,7 +247,7 @@ $('copiar').onclick = async () => {
 
 // --- Listas y cuenta regresiva
 const hechos = guardado(CLAVE + ':listas') || {};
-document.querySelectorAll('.lista input').forEach(c => { c.checked = !!hechos[c.id]; c.onchange = () => { hechos[c.id] = c.checked; guardar(CLAVE + ':listas', hechos); }; });
+document.querySelectorAll('.lista input').forEach(c => { const k = c.nextElementSibling.textContent; c.checked = !!hechos[k]; c.onchange = () => { hechos[k] = c.checked; guardar(CLAVE + ':listas', hechos); }; });
 const faltan = Math.ceil((new Date(V.inicio) - Date.now()) / 864e5);
 $('cuenta').textContent = faltan > 1 ? `Faltan ${faltan} días` : faltan === 1 ? 'Salimos en un día' : '';
 

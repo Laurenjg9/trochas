@@ -32,6 +32,8 @@ def errores(viaje):
             for abre, cierra in franjas:
                 if not (HORA.match(abre) and HORA.match(cierra) and abre < cierra):
                     malos.append(f"{quien}: franja inválida {abre}-{cierra}")
+    if viaje["presupuesto"]["origen"] not in viaje["origenes"]:
+        malos.append("presupuesto: el origen no está en la lista de origenes")
     dias = {d["id"] for d in viaje["dias"]}
     for plan in viaje["planes"]:
         for dia, contenido in plan["dias"].items():
