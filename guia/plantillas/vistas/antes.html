@@ -1,0 +1,14 @@
+{% extends "viaje.html" %}
+{% block contenido %}
+<section id="antes" class="banda">
+  <h2>Antes de salir</h2>
+  <div class="avisos">{% for a in viaje.avisos %}<article><h3>{{ a.titulo }}</h3><p>{{ a.texto }}</p><a href="{{ a.fuente }}" target="_blank" rel="noopener">Ver la fuente</a></article>{% endfor %}</div>
+  <div class="listas">
+    <div><h3>Por confirmar</h3><ul class="lista" id="l-pend">{% for x in viaje.pendientes %}<li><label><input type="checkbox" id="pend-{{ loop.index0 }}"> <span>{{ x }}</span></label></li>{% endfor %}</ul>
+      <form class="sumar" data-lista="pend"><label for="n-pend">Agregar algo por confirmar</label><div><input id="n-pend" maxlength="100" placeholder="Reservar el almuerzo del viernes" autocomplete="off"><button>Agregar</button></div></form></div>
+    <div><h3>En la maleta</h3><ul class="lista" id="l-mal">{% for x in viaje.maleta %}<li><label><input type="checkbox" id="mal-{{ loop.index0 }}"> <span>{{ x }}</span></label></li>{% endfor %}</ul>
+      <form class="sumar" data-lista="mal"><label for="n-mal">Agregar algo a la maleta</label><div><input id="n-mal" maxlength="100" placeholder="Cargador del celular" autocomplete="off"><button>Agregar</button></div></form></div>
+  </div>
+  <p class="nota">Lo que agreguen o marquen queda en este dispositivo y no viaja en el enlace.</p>
+</section>
+{% endblock %}

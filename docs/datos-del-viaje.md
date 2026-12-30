@@ -8,11 +8,11 @@ Cuidado con dos cosas de YAML: los textos que llevan ` #` o `: ` van entre comil
 
 | Clave | Contenido |
 |---|---|
-| `titulo`, `subtitulo`, `resumen`, `fechas_texto`, `frase_portada` | Textos de la portada |
-| `inicio` | Fecha y hora de salida, para la cuenta regresiva |
+| `titulo`, `subtitulo`, `resumen`, `fechas_texto`, `frase_portada` | Textos de la portada y de la vista previa del enlace. Si cambias el título o las fechas, corre `python -m guia caratulas` |
+| `inicio` | Fecha y hora de salida, para la cuenta regresiva y el estado del viaje |
 | `portada` | Archivo SVG en `guia/plantillas/portadas` |
 | `centro` | Punto del pueblo. Cerca de él los trayectos cortos son a pie |
-| `dias` | Un elemento por día |
+| `dias` | Un elemento por día. Al pasar el último, el viaje queda como terminado |
 | `origenes` | Ciudades de salida, con km, horas y peajes hasta la escala |
 | `ruta` | Ciudad de la escala, Bogotá y peajes del camino |
 | `hospedaje` | Nombre, zona, punto aproximado y hora de entrada |

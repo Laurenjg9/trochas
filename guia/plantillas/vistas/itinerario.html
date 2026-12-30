@@ -1,0 +1,21 @@
+{% extends "viaje.html" %}
+{% block contenido %}
+<section id="itinerario" class="banda">
+  <h2>Armen el itinerario</h2>
+  <p class="intro">Elijan un punto de partida y cámbienlo a su gusto. Las horas, el mapa y el presupuesto se recalculan solos.</p>
+  <div id="planes" class="planes"></div>
+  <div id="dias" class="dias" role="tablist" aria-label="Días del viaje"></div>
+  <div class="tablero">
+    <div>
+      <div class="cabeza"><div><h3 id="dia-titulo"></h3><p id="dia-resumen" aria-live="polite"></p></div>
+        <label id="sale">Salen a las <input type="time" id="hora-dia" required></label></div>
+      <ol id="linea" class="linea"></ol>
+      <div class="agregar" id="agregar">
+        <label for="nuevo">Agregar parada</label><select id="nuevo"></select>
+      </div>
+      <p class="acciones"><button type="button" id="deshacer">Deshacer</button><a id="gmaps" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a></p>
+    </div>
+    <div class="mapa-caja"><div id="mapa" role="region" aria-label="Mapa del día"></div></div>
+  </div>
+</section>
+{% endblock %}

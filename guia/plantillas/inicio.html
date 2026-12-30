@@ -1,12 +1,27 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trochas</title><meta name="description" content="Guías para planear viajes juntos, en familia y con amigos."><meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="estatico/icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="estatico/guia.css?v={{ version }}">
+{% with nombre = "Trochas", lema = "Guías para planear viajes juntos, en familia y con amigos.", pagina = "", cara = caratula %}{% include "cabeza.html" %}{% endwith %}
+<link rel="stylesheet" href="{{ estatico }}guia.css">
 </head>
-<body><main class="banda inicio"><h1>Trochas</h1><p class="intro">Guías para planear juntos, en familia y con amigos.</p>
-{% for v in viajes %}<a class="viaje" href="{{ v.slug }}/">{% include "portadas/" ~ v.portada %}<span><strong>{{ v.titulo }}</strong>{{ v.subtitulo }}</span></a>{% endfor %}
-</main></body></html>
+<body data-raiz="./">
+<main class="banda inicio">
+<header><div><h1>Trochas</h1><p class="intro">Guías para planear juntos, en familia y con amigos.</p></div>
+<button type="button" id="nueva" class="fuerte">Nueva trocha</button></header>
+<p id="vacio" hidden>No hay viajes a la vista. Los que archivaron están abajo.</p>
+<div id="viajes" class="viajes">
+{% for v in viajes %}<article class="viaje" data-slug="{{ v.slug }}" data-titulo="{{ v.titulo }}" data-inicio="{{ v.inicio }}" data-fin="{{ v.dias[-1].fecha }}">
+  <a class="tapa" href="{{ v.slug }}/">{% include "portadas/" ~ v.portada %}<strong>{{ v.titulo }}</strong></a>
+  <div class="resumen">
+    <p class="sub">{{ v.subtitulo }}</p>
+    <p class="cuando"><span class="estado"></span> <b class="faltan"></b></p>
+    <dl><dt>Fecha</dt><dd>{{ v.fechas_texto }}</dd><dt>Van</dt><dd class="van">{{ v.van }}</dd></dl>
+    <button type="button" class="archivar">Archivar viaje</button>
+  </div>
+</article>{% endfor %}
+</div>
+<details id="archivados" hidden><summary></summary><div class="viajes"></div></details>
+</main>
+<div id="recado" role="status"></div>
+<script type="module" src="{{ estatico }}inicio.js"></script>
+</body></html>

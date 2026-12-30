@@ -1,0 +1,30 @@
+{% extends "viaje.html" %}
+{% block contenido %}
+<section id="presupuesto" class="banda mar">
+  <h2>Cuánto cuesta</h2>
+  <div class="cuentas">
+    <div>
+      <p class="total"><strong id="persona"></strong> por persona</p>
+      <p id="grupo" class="intro"></p>
+      <p id="cambio"></p>
+      <div id="barras"></div>
+      <div id="faltan"></div>
+      <details><summary>Ver entradas y peajes</summary><div id="detalle"></div></details>
+    </div>
+    <form id="ajustes" autocomplete="off">
+      <h3>Ajusten a su grupo</h3>
+      <label>Salen desde<select id="origen"></select></label>
+      <div class="dos"><label>Adultos<input id="adultos" type="number" min="1" max="40" inputmode="numeric"></label>
+      <label>Niños<input id="ninos" type="number" min="0" max="40" inputmode="numeric"></label></div>
+      <div class="dos"><label>Carros<input id="carros" type="number" min="1" max="10" inputmode="numeric"></label>
+      <label>Km por galón<input id="kmGalon" type="number" min="5" max="150" inputmode="numeric"></label></div>
+      <label>Perros<input id="perros" type="number" min="0" max="10" inputmode="numeric"></label>
+      {% set c = viaje.presupuesto.cabanas %}<label>Cabañas, {{ c.noches }} noches hasta {{ c.incluye }} personas<input id="cabanas" type="number" min="0" step="10000" inputmode="numeric" placeholder="Falta el valor"></label>
+      <label>Noche en {{ viaje.ruta.escala.nombre }}, por persona<input id="nocheEscala" type="number" min="0" step="5000" inputmode="numeric"></label>
+      <label>Comida diaria, por persona<input id="comida" type="number" min="0" step="5000" inputmode="numeric"></label>
+      <label>Último dígito de la placa<select id="placa"><option value="">Sin indicar</option>{% for n in range(10) %}<option>{{ n }}</option>{% endfor %}</select></label>
+      <p class="nota">Cada persona de más paga {{ '{:,}'.format(c.adicional).replace(',', '.') }} pesos por las {{ c.noches }} noches de cabaña, y cada perro {{ '{:,}'.format(c.perro_noche).replace(',', '.') }} por noche. {{ viaje.presupuesto.nota }} La placa se queda en este dispositivo.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}
