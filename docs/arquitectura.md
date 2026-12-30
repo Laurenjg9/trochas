@@ -40,7 +40,7 @@ Servicios externos, todos gratuitos y sin clave:
 
 ```text
 .github/workflows/publicar.yml   Prueba y publica en cada cambio a main
-docs/                            Esta documentación
+docs/                            Esta documentación, con sus imágenes
 guia/                            El programa que genera el sitio
   __main__.py                    Órdenes: construir, servir, distancias, caratulas
   datos.py                       Lee y valida viaje.yaml

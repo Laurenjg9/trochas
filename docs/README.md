@@ -11,6 +11,7 @@ Está publicado en https://laurenjg9.github.io/trochas/.
 | Entender cómo está hecho y para qué sirve cada carpeta | [arquitectura.md](arquitectura.md) |
 | Cambiar precios, horarios, lugares o planes | [datos-del-viaje.md](datos-del-viaje.md) |
 | Instalar, probar, publicar, agregar un viaje o resolver un problema | [como-trabajar.md](como-trabajar.md) |
+| Diseñar algo nuevo que combine con lo que ya existe | [estilo-grafico.md](estilo-grafico.md) |
 | Saber por qué se hizo así antes de cambiarlo | [decisiones.md](decisiones.md) |
 
 ## Primeros pasos
