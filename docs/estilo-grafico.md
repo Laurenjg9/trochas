@@ -71,7 +71,7 @@ Para otro viaje, elige tonos que se distingan entre sí y se lean con texto blan
 
 Todo texto debe tener un contraste mínimo de 4,5 a 1 con su fondo. Las combinaciones de texto y fondo liso de esta guía lo cumplen: la más baja está en 5,0, los enlaces sobre arena en modo claro. Revisa cualquier color nuevo en los dos modos.
 
-**Por mejorar:** el texto pequeño de la portada, el lema y las fechas, va sobre el atardecer. Ahí el blanco baja a 2,9 en la franja `#d9806a`.
+**Texto sobre una ilustración:** lleva algo oscuro detrás, porque el blanco solo llega a 2,9 en la franja `#d9806a` del atardecer. En la portada del viaje, `.titulo::before` pone un velo azul noche que se apaga hacia abajo y, en computador, hacia la derecha. La frase de abajo tiene su propio fondo. Con eso todo queda en 4,5 o más, medido de 320 a 1920 px. Si cambias la portada o el velo, vuelve a medir.
 
 El color nunca va solo. Las alertas llevan texto, los estados llevan nombre y los días llevan fecha.
 

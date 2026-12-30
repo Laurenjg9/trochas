@@ -14,11 +14,13 @@ button{cursor:pointer;font-weight:600}button:hover{border-color:currentColor}but
 
 .portada{position:relative;height:min(86vh,820px);min-height:540px;overflow:hidden;background:#0f4c6b;color:#fff}
 .escena{position:absolute;inset:0;width:100%;height:100%;display:block}
-.titulo{position:relative;padding:clamp(28px,6vh,64px) max(5vw,16px,(100vw - 1240px)/2) 0}
+/* Noche detrás del texto, para que se lea sobre el atardecer. Se apaga hacia abajo y hacia la derecha. */
+.titulo::before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;background:linear-gradient(#0b2f4b73 calc(100% - 100px),#0b2f4b00);-webkit-mask-image:linear-gradient(90deg,#000 34%,#0000 64%);mask-image:linear-gradient(90deg,#000 34%,#0000 64%)}
+.titulo{position:relative;z-index:0;padding:clamp(28px,6vh,64px) max(5vw,16px,(100vw - 1240px)/2) 0}
 .sitio{display:inline-block;font:400 24px/1 Caprasimo,Georgia,serif;color:#ffd9a8;text-decoration:none;padding:8px 0;margin-bottom:8px}.sitio:hover{text-decoration:underline}
 .titulo h1{font-size:clamp(46px,8.5vw,104px);margin:0 0 10px}.lema{font-size:clamp(18px,2vw,22px);max-width:30ch;line-height:1.35}
 .fechas{font-weight:700}.fechas span{display:inline-block;margin-left:8px;background:#fff;color:#0f4c6b;border-radius:99px;padding:3px 12px}.fechas span:empty{display:none}
-.bajo{position:absolute;bottom:14px;left:max(5vw,16px,(100vw - 1240px)/2);margin:0;color:#d8f6ef;font-weight:600}
+.bajo{position:absolute;bottom:10px;left:calc(max(5vw,16px,(100vw - 1240px)/2) - 10px);margin:0;padding:4px 10px;border-radius:10px;background:#073f4fd9;color:#d8f6ef;font-weight:600}
 
 nav{position:sticky;top:0;z-index:1100;display:flex;gap:12px;align-items:center;background:var(--mar);color:#fff;padding:8px max(5vw,16px,(100vw - 1240px)/2)}
 nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px;flex:none}nav a:hover{background:#ffffff22}
@@ -80,10 +82,11 @@ dialog{border:0;border-radius:18px;max-width:480px;width:calc(100vw - 32px);padd
 .cuando{font-size:20px}.estado{display:inline-block;font-size:15px;font-weight:700;border-radius:99px;padding:4px 14px;margin-right:6px;background:var(--mar);color:#fff}.estado.trocheando{background:#1f6b4a}.estado.terminado{background:#5c7178}
 #archivados{margin-top:32px}#archivados .tapa{height:220px}
 @media(max-width:860px){.tablero,.cuentas{grid-template-columns:minmax(0,1fr)}.mapa-caja{position:static;height:340px;order:-1}.planes{grid-template-columns:minmax(0,1fr)}.planes button{display:grid;grid-template-columns:minmax(0,1fr) auto}.planes small{grid-row:2}.planes em{grid-row:1/3;grid-column:2;align-self:center;margin:0;width:min-content;text-align:right}}
+@media(max-width:720px){.titulo::before{-webkit-mask-image:none;mask-image:none}}
 @media(max-width:480px){.barra{grid-template-columns:104px minmax(0,1fr) 90px;gap:8px;font-size:15px}.portada{min-height:600px}}
 /* En el celular las secciones van en su propia fila, y es la que queda fija al bajar */
 @media(max-width:720px){nav{flex-wrap:wrap;gap:8px;top:-52px}.vistas{order:3;flex:1 0 100%;justify-content:space-between;gap:0}.vistas a{padding:10px 8px;font-size:15px}.resumen button{width:100%}}
 @media(max-width:380px){.vistas a{padding:10px 5px;font-size:14px}}
 @media(max-width:340px){.vistas a{padding:10px 3px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav,.mapa-caja,.mandos,.asa,.agregar,.acciones,.sumar,.filtros,.poner,.lista button,#ajustes,.portada .escena{display:none!important}.portada{height:auto;min-height:0;color:#000;background:none}.tablero{display:block}}
+@media print{nav,.mapa-caja,.mandos,.asa,.agregar,.acciones,.sumar,.filtros,.poner,.lista button,#ajustes,.portada .escena,.titulo::before{display:none!important}.portada{height:auto;min-height:0;color:#000;background:none}.tablero{display:block}}
